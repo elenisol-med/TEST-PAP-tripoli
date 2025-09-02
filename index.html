@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Φόρμα Τεστ Παπανικολάου</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container no-print">
+        <h1>Φόρμα Τεστ Παπανικολάου</h1>
+        
+        <div class="form-group">
+            <label for="date">ΗΜΕΡΟΜΗΝΙΑ:</label>
+            <input type="date" id="date" required>
+        </div>
+        
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="surname">ΕΠΩΝΥΜΟ:</label>
+                <input type="text" id="surname" required>
+            </div>
+            <div class="form-group">
+                <label for="name">ΟΝΟΜΑ:</label>
+                <input type="text" id="name" required>
+            </div>
+        </div>
+        
+        <div class="form-grid triple">
+            <div class="form-group">
+                <label for="age">ΗΛΙΚΙΑ:</label>
+                <input type="number" id="age" min="1" max="120" placeholder="Αυτόματη ενήμερωση" readonly required>
+            </div>
+            <div class="form-group">
+                <label for="phone">ΤΗΛΕΦΩΝΟ:</label>
+                <input type="tel" id="phone" required>
+            </div>
+            <div class="form-group">
+                <label for="amka">ΑΜΚΑ:</label>
+                <input type="text" id="amka" placeholder="π.χ. 18019900780" required>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="no-amka">
+                    <label for="no-amka">Ο ασθενής δεν έχει ΑΜΚΑ</label>
+                </div>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label>ΟΙΚΟΓΕΝΕΙΑΚΟ ΙΣΤΟΡΙΚΟ:</label>
+            <div class="checkbox-grid">
+                <div class="checkbox-item">
+                    <input type="checkbox" id="endometrial-cancer" name="family-history" value="Ca ενδομητρίου">
+                    <label for="endometrial-cancer">Ca ενδομητρίου</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="breast-cancer" name="family-history" value="Ca μαστού">
+                    <label for="breast-cancer">Ca μαστού</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="ovarian-cancer" name="family-history" value="Ca ωοθηκών">
+                    <label for="ovarian-cancer">Ca ωοθηκών</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="colorectal-cancer" name="family-history" value="Ca παχέος εντέρου">
+                    <label for="colorectal-cancer">Ca παχέος εντέρου</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="other-family-condition" name="family-history" value="Άλλο">
+                    <label for="other-family-condition">Άλλο:</label>
+                    <input type="text" id="other-family-text" placeholder="καταγράψτε την πάθηση">
+                </div>
+            </div>
+            
+            <!-- Relationship options section -->
+            <div class="relationship-section" id="relationship-section" style="display: none;">
+                <div class="relationship-title">ΣΥΣΧΕΤΙΣΕΙΣ:</div>
+                
+                <!-- Endometrial Cancer Relationships -->
+                <div class="relationship-item" id="endometrial-relationships" style="display: none;">
+                    <div class="relationship-condition">Ca ενδομητρίου:</div>
+                    <div class="relationship-options">
+                        <div class="relationship-checkbox">
+                            <input type="checkbox" id="endometrial-mother" name="endometrial-relation" value="μητέρα">
+                            <label for="endometrial-mother">μητέρα</label>
+                        </div>
+                        <div class="relationship-checkbox">
+                            <input type="checkbox" id="endometrial-sister" name="endometrial-relation" value="αδερφή">
+                            <label for="endometrial-sister">αδερφή</label>
+                        </div>
+                        <div class="relationship-checkbox">
+                            <input type="checkbox" id="endometrial-other" name="endometrial-relation" value="other">
+                            <label for="endometrial-other">άλλο:</label>
+                            <input type="text" id="endometrial-other-text" placeholder="διευκρινίστε">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Breast Cancer Relationships -->
+                <div class="relationship-item" id="breast-relationships" style="display: none;">
+                    <div class="relationship-condition">Ca μαστού:</div>
+                    <div class="relationship-options">
+                        <div class="relationship-checkbox">
+                            <input type="checkbox" id="breast-mother" name="breast-relation" value="μητέρα">
+                            <label for="breast-mother">μητέρα</label>
+                        </div>
+                        <div class="relationship-checkbox">
+                            <input type="checkbox" id="breast-sister" name="breast-relation" value="αδερφή">
+                            <label for="breast-sister">αδερφή</label>
+                        </div>
+                        <div class="relationship-checkbox">
+                            <input type="checkbox" id="breast-other" name="breast-relation" value="other">
+                            <label for="breast-other">άλλο:</label>
+                            <input type="text" id="breast-other-text" placeholder="διευκρινίστε">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Ovarian Cancer Relationships -->
+                <div class="relationship-item" id="ovarian-relationships" style="display: none;">
+                    <div class="relationship-condition">Ca ωοθηκών:</div>
+                    <div class="relationship-options">
+                        <div class="relationship-checkbox">
+                            <input type="checkbox" id="ovarian-mother" name="ovarian-relation" value="μητέρα">
+                            <label for="ovarian-mother">μητέρα</label>
+                        </div>
+                        <div class="relationship-checkbox">
+                            <input type="checkbox" id="ovarian-sister" name="ovarian-relation" value="αδερφή">
+                            <label for="ovarian-sister">αδερφή</label>
+                        </div>
+                        <div class="relationship-checkbox">
+                            <input type="checkbox" id="ovarian-other" name="ovarian-relation" value="other">
+                            <label for="ovarian-other">άλλο:</label>
+                            <input type="text" id="ovarian-other-text" placeholder="διευκρινίστε">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Colorectal Cancer Relationships -->
+                <div class="relationship-item" id="colorectal-relationships" style="display: none;">
+                    <div class="relationship-condition">Ca παχέος εντέρου:</div>
+                    <div class="relationship-options">
+                        <div class="relationship-checkbox">
+                            <input type="checkbox" id="colorectal-mother" name="colorectal-relation" value="μητέρα">
+                            <label for="colorectal-mother">μητέρα</label>
+                        </div>
+                        <div class="relationship-checkbox">
+                            <input type="checkbox" id="colorectal-sister" name="colorectal-relation" value="αδερφή">
+                            <label for="colorectal-sister">αδερφή</label>
+                        </div>
+                        <div class="relationship-checkbox">
+                            <input type="checkbox" id="colorectal-other" name="colorectal-relation" value="other">
+                            <label for="colorectal-other">άλλο:</label>
+                            <input type="text" id="colorectal-other-text" placeholder="διευκρινίστε">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Other Condition Relationships -->
+                <div class="relationship-item" id="other-family-relationships" style="display: none;">
+                    <div class="relationship-condition" id="other-condition-display"></div>
+                    <div class="relationship-options">
+                        <div class="relationship-checkbox">
+                            <input type="checkbox" id="other-family-mother" name="other-family-relation" value="μητέρα">
+                            <label for="other-family-mother">μητέρα</label>
+                        </div>
+                        <div class="relationship-checkbox">
+                            <input type="checkbox" id="other-family-sister" name="other-family-relation" value="αδερφή">
+                            <label for="other-family-sister">αδερφή</label>
+                        </div>
+                        <div class="relationship-checkbox">
+                            <input type="checkbox" id="other-family-other" name="other-family-relation" value="other">
+                            <label for="other-family-other">άλλο:</label>
+                            <input type="text" id="other-family-other-text" placeholder="διευκρινίστε">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label>ΑΤΟΜΙΚΟ ΙΣΤΟΡΙΚΟ:</label>
+            <div class="checkbox-grid">
+                <div class="checkbox-item">
+                    <input type="checkbox" id="hypothyroidism" name="personal-history" value="Υποθυροειδισμός">
+                    <label for="hypothyroidism">Υποθυροειδισμός</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="diabetes" name="personal-history" value="ΣΔ">
+                    <label for="diabetes">ΣΔ (Σακχαρώδης Διαβήτης)</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="hypertension" name="personal-history" value="ΑΥ">
+                    <label for="hypertension">ΑΥ (Αρτηριακή Υπέρταση)</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="heart-failure" name="personal-history" value="ΚΑ">
+                    <label for="heart-failure">ΚΑ (Καρδιακή Ανεπάρκεια)</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="renal-disease" name="personal-history" value="ΧΝΑ">
+                    <label for="renal-disease">ΧΝΑ (Χρόνιες Νεφρικές Ασθένειες)</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="asthma" name="personal-history" value="Ασθμα">
+                    <label for="asthma">Ασθμα</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="other-condition" name="personal-history" value="Άλλο">
+                    <label for="other-condition">Άλλο:</label>
+                    <input type="text" id="other-condition-text" placeholder="Παρακαλώ διευκρινίστε">
+                </div>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="last-period">ΤΕΡ (ΤΕΛΕΥΤΑΙΑ ΠΕΡΙΟΔΟΣ):</label>
+            <input type="date" id="last-period">
+        </div>
+        
+        <div class="form-group">
+            <label>ΕΜΜΗΝΟΠΑΥΣΗ:</label>
+            <div class="checkbox-group">
+                <div class="checkbox-item">
+                    <input type="radio" id="menopause-yes" name="menopause" value="Ναι">
+                    <label for="menopause-yes">Ναι</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="radio" id="menopause-no" name="menopause" value="Όχι" checked>
+                    <label for="menopause-no">Όχι</label>
+                </div>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label>ΚΥΗΣΕΙΣ:</label>
+            <div class="delivery-total">
+                <span>ΣΥΝΟΛΟ: </span>
+                <span id="pregnancies-total">0</span>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label>ΤΟΚΕΤΟΙ:</label>
+            <div class="delivery-grid">
+                <div class="delivery-item">
+                    <label for="deliveries-normal">ΦΤ:</label>
+                    <input type="number" id="deliveries-normal" min="0" placeholder="Φυσιολογικοί">
+                </div>
+                <div class="delivery-item">
+                    <label for="deliveries-caesarean">ΚΤ:</label>
+                    <input type="number" id="deliveries-caesarean" min="0" placeholder="Καισαρικοί">
+                </div>
+            </div>
+            <div class="delivery-total">
+                <span>ΣΥΝΟΛΟ: </span>
+                <span id="deliveries-total">0</span>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="miscarriages">ΑΠΟΒΟΛΕΣ:</label>
+            <input type="number" id="miscarriages" min="0" value="0">
+        </div>
+        
+        <div class="form-group">
+            <label for="unwanted-pregnancies">ΑΝΕΠΙΘΥΜΗΤΕΣ ΚΥΗΣΕΙΣ:</label>
+            <input type="number" id="unwanted-pregnancies" min="0" value="0">
+        </div>
+        
+        <div class="form-group">
+            <label>ΚΔΑ (Αποξέσεις):</label>
+            <div class="radio-group">
+                <div class="radio-item">
+                    <input type="radio" id="kda-none" name="kda" value="x" checked>
+                    <label for="kda-none">Καμία</label>
+                </div>
+                <div class="radio-item">
+                    <input type="radio" id="kda-1" name="kda" value="1">
+                    <label for="kda-1">1</label>
+                </div>
+                <div class="radio-item">
+                    <input type="radio" id="kda-2" name="kda" value="2">
+                    <label for="kda-2">2</label>
+                </div>
+                <div class="radio-item">
+                    <input type="radio" id="kda-3" name="kda" value="3">
+                    <label for="kda-3">3</label>
+                </div>
+                <div class="radio-item">
+                    <input type="radio" id="kda-more" name="kda" value=">3">
+                    <label for="kda-more">Περισσότερα από 3</label>
+                </div>
+            </div>
+            <div id="kda-details-container" style="display: none; margin-top: 10px;">
+                <label for="kda-details">Λεπτομέρειες (π.χ. έτη και αποτελέσματα):</label>
+                <input type="text" id="kda-details" placeholder="π.χ. 2023 --> Άτυπη υπερπλασία, 2025 --> φυσιολογική">
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label>ΚΡΥΟΠΗΞΙΑ:</label>
+            <div class="checkbox-group">
+                <div class="checkbox-item">
+                    <input type="radio" id="cryotherapy-yes" name="cryotherapy" value="Ναι">
+                    <label for="cryotherapy-yes">Ναι</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="radio" id="cryotherapy-no" name="cryotherapy" value="Όχι" checked>
+                    <label for="cryotherapy-no">Όχι</label>
+                </div>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label>IUD (Ενδομήτριο Σπείραμα):</label>
+            <div class="checkbox-group">
+                <div class="checkbox-item">
+                    <input type="radio" id="iud-yes" name="iud" value="Ναι">
+                    <label for="iud-yes">Ναι</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="radio" id="iud-no" name="iud" value="Όχι" checked>
+                    <label for="iud-no">Όχι</label>
+                </div>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="sexual-history">ΙΣΤΟΡΙΚΟ ΣΕΞΟΥΑΛΙΚΩΝ ΕΠΑΦΩΝ-ΧΡΗΣΗ ΠΡΟΦΥΛΑΚΤΙΚΟΥ:</label>
+            <input type="text" id="sexual-history">
+        </div>
+        
+        <div class="form-group">
+            <label>ΙΣΤΟΡΙΚΟ STD (ΣΕΞΟΥΑΛΙΚΩΣ ΜΕΤΑΔΙΔΟΜΕΝΩΝ ΝΟΣΗΜΑΤΩΝ):</label>
+            <div class="checkbox-group">
+                <div class="checkbox-item">
+                    <input type="radio" id="std-yes" name="std" value="Ναι" onchange="toggleStdDetails()">
+                    <label for="std-yes">Ναι</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="radio" id="std-no" name="std" value="Όχι" checked onchange="toggleStdDetails()">
+                    <label for="std-no">Όχι</label>
+                </div>
+            </div>
+            <div id="std-details" class="std-details" style="display: none;">
+                <label for="std-text"> Λεπτομέρειες STD :</label>
+                <input type="text" id="std-text" placeholder="Αναφέρετε τις λεπτομέρειες">
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="previous-pap">ΠΡΟΗΓΟΥΜΕΝΟ ΤΕΣΤ PAP:</label>
+            <input type="text" id="previous-pap" placeholder="π.χ. Κανονικό, ASCUS, L-SIL">
+        </div>
+        
+        <div class="form-group">
+            <label>ΕΜΒΟΛΙΑΣΜΟΣ HPV:</label>
+            <div class="checkbox-group">
+                <div class="checkbox-item">
+                    <input type="radio" id="hpv-yes" name="hpv" value="Ναι">
+                    <label for="hpv-yes">Ναι</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="radio" id="hpv-no" name="hpv" value="Όχι" checked>
+                    <label for="hpv-no">Όχι</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="radio" id="hpv-unknown" name="hpv" value="Άγνωστο">
+                    <label for="hpv-unknown">Άγνωστο</label>
+                </div>
+            </div>
+        </div>
+        
+        <button class="btn" onclick="generatePrintForm()">Εκτύπωση Φόρμας</button>
+    </div>
+    
+    <div class="print-container" id="print-container">
+        <div class="print-content">
+            <div class="print-header">
+                <div>ΥΠΟΥΡΓΕΙΟ ΥΓΕΙΑΣ ΚΑΙ ΚΟΙΝΩΝΙΚΗΣ ΑΛΛΗΛΕΓΓΥΗΣ</div>
+                <div>6η ΥΠΕ ΓΕΝΙΚΟ ΠΑΝΑΡΚΑΔΙΚΟ ΝΟΣΟΚΟΜΕΙΟ ΤΡΙΠΟΛΗΣ «Η ΕΥΑΓΓΕΛΙΣΤΡΙΑ»</div>
+            </div>
+            
+            <div class="print-title">
+                <div class="title-left">ΤΕΣΤ ΠΑΠΑΝΙΚΟΛΑΟΥ</div>
+                <div class="title-right">ΗΜΕΡΟΜΗΝΙΑ: <span id="print-date"></span></div>
+            </div>
+            
+            <!-- First table for ΕΠΩΝΥΜΟ and ΟΝΟΜΑ -->
+            <table class="print-form">
+                <tr>
+                    <td>
+                        <span class="label">ΕΠΩΝΥΜΟ:</span>
+                        <span class="value" id="print-surname"></span>
+                    </td>
+                    <td>
+                        <span class="label">ΟΝΟΜΑ:</span>
+                        <span class="value" id="print-name"></span>
+                    </td>
+                </tr>
+            </table>
+            
+            <!-- Second table for ΗΛΙΚΙΑ, ΤΗΛΕΦΩΝΟ, and ΑΜΚΑ -->
+            <table class="print-form">
+                <tr>
+                    <td>
+                        <span class="label">ΗΛΙΚΙΑ:</span>
+                        <span class="value" id="print-age"></span>
+                    </td>
+                    <td>
+                        <span class="label">ΤΗΛΕΦΩΝΟ:</span>
+                        <span class="value" id="print-phone"></span>
+                    </td>
+                    <td>
+                        <span class="label">ΑΜΚΑ:</span>
+                        <span class="value" id="print-amka"></span>
+                    </td>
+                </tr>
+            </table>
+            <!-- Table for history fields -->
+            <table class="print-form">
+                <tr>
+                    <td>
+                        <div class="history-field">
+                            <span class="label">ΟΙΚΟΓΕΝΕΙΑΚΟ ΙΣΤΟΡΙΚΟ:</span>
+                            <div class="history-value" id="print-family-history"></div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>&nbsp;</td> <!-- Empty row -->
+                </tr>
+                <tr>
+                    <td>
+                        <div class="history-field">
+                            <span class="label">ΑΤΟΜΙΚΟ ΙΣΤΟΡΙΚΟ:</span>
+                            <div class="history-value" id="print-personal-history"></div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>&nbsp;</td> <!-- Empty row -->
+                </tr>
+            </table>
+            
+            <!-- Third table for the rest of the fields -->
+            <table class="print-form">
+                <tr>
+                    <td>
+                        <span class="label">ΤΕΡ:</span>
+                        <span class="value" id="print-last-period"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="label">ΕΜΜΗΝΟΠΑΥΣΗ:</span>
+                        <span class="value" id="print-menopause"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="label">ΚΥΗΣΕΙΣ:</span>
+                        <span class="value" id="print-pregnancies"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="label">ΤΟΚΕΤΟΙ:</span>
+                        <span class="value">
+                            <span id="print-deliveries-total"></span>
+                            <span class="delivery-gap"></span>
+                            <span id="print-deliveries-breakdown"></span>
+                        </span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="label">ΑΠΟΒΟΛΕΣ:</span>
+                        <span class="value" id="print-miscarriages"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="label">ΑΝΕΠΙΘΥΜΗΤΕΣ ΚΥΗΣΕΙΣ:</span>
+                        <span class="value" id="print-unwanted-pregnancies"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="label">ΚΔΑ:</span>
+                        <span class="value" id="print-kda"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="label">ΚΡΥΟΠΗΞΙΑ:</span>
+                        <span class="value" id="print-cryotherapy"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="label">IUD:</span>
+                        <span class="value" id="print-iud"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="label">ΙΣΤΟΡΙΚΟ ΣΕΞΟΥΑΛΙΚΩΝ ΕΠΑΦΩΝ-ΧΡΗΣΗ ΠΡΟΦΥΛΑΚΤΙΚΟΥ:</span>
+                        <span class="value" id="print-sexual-history"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="label">ΙΣΤΟΡΙΚΟ STD (ΣΕΞΟΥΑΛΙΚΩΣ ΜΕΤΑΔΙΔΟΜΕΝΩΝ ΝΟΣΗΜΑΤΩΝ):</span>
+                        <span class="value" id="print-std-history"></span>
+                    </td>
+                </tr>
+                <tr id="print-std-details-row" style="display: none;">
+                    <td>
+                        <span class="label">       ~ </span>
+                        <span class="value" id="print-std-details"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="label">ΠΡΟΗΓΟΥΜΕΝΟ ΤΕΣΤ PAP:</span>
+                        <span class="value" id="print-previous-pap"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="label">ΕΜΒΟΛΙΑΣΜΟΣ HPV:</span>
+                        <span class="value" id="print-hpv"></span>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+    <style>
+        /* Add these styles to your existing style.css */
+        .relationship-section {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+        
+        .relationship-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .relationship-item {
+            margin-bottom: 10px;
+            padding: 8px;
+            background-color: #fff;
+            border-radius: 4px;
+            border: 1px solid #eee;
+        }
+        
+        .relationship-condition {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #555;
+        }
+        
+        .relationship-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .relationship-checkbox {
+            display: flex;
+            align-items: center;
+            margin-right: 15px;
+        }
+        
+        .relationship-checkbox input[type="checkbox"] {
+            margin-right: 5px;
+        }
+        
+        .relationship-checkbox input[type="text"] {
+            margin-left: 5px;
+            padding: 3px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            width: 120px;
+        }
+    </style>
+    <script>
+// Function to calculate and update total pregnancies
+function updateTotalPregnancies() {
+    const normalDeliveries = parseInt(document.getElementById('deliveries-normal').value) || 0;
+    const caesareanDeliveries = parseInt(document.getElementById('deliveries-caesarean').value) || 0;
+    const totalDeliveries = normalDeliveries + caesareanDeliveries;
+    
+    const miscarriages = parseInt(document.getElementById('miscarriages').value) || 0;
+    const unwantedPregnancies = parseInt(document.getElementById('unwanted-pregnancies').value) || 0;
+    
+    const totalPregnancies = totalDeliveries + miscarriages + unwantedPregnancies;
+    
+    document.getElementById('pregnancies-total').textContent = totalPregnancies;
+}
+        // Function to calculate age from AMKA
+        function calculateAgeFromAMKA(amka) {
+            // Remove non-digit characters
+            const cleanAMKA = amka.replace(/\D/g, '');
+            
+            // Check if AMKA is exactly '-' (skip calculation)
+            if (amka.trim() === '-') {
+                return null;
+            }
+            
+            // Check if AMKA has 11 digits
+            if (cleanAMKA.length !== 11) {
+                return null;
+            }
+            
+            // Extract birth date parts (DDMMYY)
+            const day = parseInt(cleanAMKA.substring(0, 2), 10);
+            const month = parseInt(cleanAMKA.substring(2, 4), 10) - 1; // Months are 0-indexed
+            const yearShort = parseInt(cleanAMKA.substring(4, 6), 10);
+            
+            // Determine full year (1900s or 2000s)
+            const currentYear = new Date().getFullYear();
+            const currentYearShort = currentYear % 100;
+            const fullYear = yearShort <= currentYearShort ? 2000 + yearShort : 1900 + yearShort;
+            
+            // Create birth date object
+            const birthDate = new Date(fullYear, month, day);
+            
+            // Validate date
+            if (isNaN(birthDate.getTime()) || 
+                birthDate.getDate() !== day || 
+                birthDate.getMonth() !== month) {
+                return null;
+            }
+            
+            // Calculate age
+            const today = new Date();
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const monthDiff = today.getMonth() - birthDate.getMonth();
+            
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+            
+            return age;
+        }
+        
+        // Function to toggle STD details input
+        function toggleStdDetails() {
+            const stdYes = document.getElementById('std-yes');
+            const stdDetails = document.getElementById('std-details');
+            
+            if (stdYes.checked) {
+                stdDetails.style.display = 'block';
+            } else {
+                stdDetails.style.display = 'none';
+                document.getElementById('std-text').value = '';
+            }
+        }
+        
+        // Function to toggle KDA details input
+        function toggleKdaDetails() {
+            const kdaNone = document.getElementById('kda-none');
+            const kdaDetailsContainer = document.getElementById('kda-details-container');
+            
+            if (!kdaNone.checked) {
+                kdaDetailsContainer.style.display = 'block';
+            } else {
+                kdaDetailsContainer.style.display = 'none';
+                document.getElementById('kda-details').value = '';
+            }
+        }
+        
+        // Function to calculate and update total deliveries
+        function updateTotalDeliveries() {
+            const normalDeliveries = parseInt(document.getElementById('deliveries-normal').value) || 0;
+            const caesareanDeliveries = parseInt(document.getElementById('deliveries-caesarean').value) || 0;
+            const total = normalDeliveries + caesareanDeliveries;
+            
+            document.getElementById('deliveries-total').textContent = total;
+        }
+        
+        // Function to toggle family history relationship options
+        function toggleFamilyHistoryOptions() {
+            const relationshipSection = document.getElementById('relationship-section');
+            const endometrialCancer = document.getElementById('endometrial-cancer');
+            const breastCancer = document.getElementById('breast-cancer');
+            const ovarianCancer = document.getElementById('ovarian-cancer');
+            const colorectalCancer = document.getElementById('colorectal-cancer');
+            const otherFamilyCondition = document.getElementById('other-family-condition');
+            
+            // Show/hide relationship section based on any condition being checked
+            if (endometrialCancer.checked || breastCancer.checked || ovarianCancer.checked || 
+                colorectalCancer.checked || (otherFamilyCondition.checked && document.getElementById('other-family-text').value)) {
+                relationshipSection.style.display = 'block';
+            } else {
+                relationshipSection.style.display = 'none';
+            }
+            
+            // Show/hide individual relationship options
+            document.getElementById('endometrial-relationships').style.display = 
+                endometrialCancer.checked ? 'block' : 'none';
+                
+            document.getElementById('breast-relationships').style.display = 
+                breastCancer.checked ? 'block' : 'none';
+                
+            document.getElementById('ovarian-relationships').style.display = 
+                ovarianCancer.checked ? 'block' : 'none';
+                
+            document.getElementById('colorectal-relationships').style.display = 
+                colorectalCancer.checked ? 'block' : 'none';
+                
+            // Handle other condition
+            const otherConditionText = document.getElementById('other-family-text').value;
+            if (otherFamilyCondition.checked && otherConditionText) {
+                document.getElementById('other-family-relationships').style.display = 'block';
+                document.getElementById('other-condition-display').textContent = otherConditionText + ':';
+            } else {
+                document.getElementById('other-family-relationships').style.display = 'none';
+            }
+        }
+        
+        // Set current date automatically when page loads
+        window.onload = function() {
+            const today = new Date();
+            const formattedDate = today.toISOString().split('T')[0];
+            document.getElementById('date').value = formattedDate;
+            
+            // Get elements
+            const amkaInput = document.getElementById('amka');
+            const ageInput = document.getElementById('age');
+            const noAmkaCheckbox = document.getElementById('no-amka');
+            
+            // Function to handle AMKA input
+            function handleAmkaInput() {
+                if (noAmkaCheckbox.checked) return; // Skip if "no AMKA" is checked
+                
+                const amkaValue = amkaInput.value;
+                
+                // Clear age field if AMKA is empty or '-'
+                if (amkaValue.trim() === '' || amkaValue.trim() === '-') {
+                    ageInput.value = '';
+                    return;
+                }
+                
+                // Calculate age from AMKA
+                const age = calculateAgeFromAMKA(amkaValue);
+                
+                if (age !== null) {
+                    ageInput.value = age;
+                } else {
+                    ageInput.value = '';
+                }
+            }
+            
+            // Function to handle "no AMKA" checkbox
+            function handleNoAmkaCheckbox() {
+                if (noAmkaCheckbox.checked) {
+                    // Clear AMKA and enable manual age entry
+                    amkaInput.value = '';
+                    amkaInput.disabled = true;
+                    ageInput.readOnly = false;
+                    ageInput.placeholder = "Εισάγετε χειροκίνητα";
+                    ageInput.value = '';
+                } else {
+                    // Enable AMKA and disable manual age entry
+                    amkaInput.disabled = false;
+                    ageInput.readOnly = true;
+                    ageInput.placeholder = "Αυτόματη ενήμερωση";
+                    // Recalculate age from AMKA if it exists
+                    if (amkaInput.value) {
+                        handleAmkaInput();
+                    }
+                }
+            }
+            
+            // Add event listeners
+            amkaInput.addEventListener('input', handleAmkaInput);
+            noAmkaCheckbox.addEventListener('change', handleNoAmkaCheckbox);
+            
+            // Add event listeners for family history condition checkboxes
+            document.getElementById('endometrial-cancer').addEventListener('change', toggleFamilyHistoryOptions);
+            document.getElementById('breast-cancer').addEventListener('change', toggleFamilyHistoryOptions);
+            document.getElementById('ovarian-cancer').addEventListener('change', toggleFamilyHistoryOptions);
+            document.getElementById('colorectal-cancer').addEventListener('change', toggleFamilyHistoryOptions);
+            document.getElementById('other-family-condition').addEventListener('change', toggleFamilyHistoryOptions);
+            document.getElementById('other-family-text').addEventListener('input', toggleFamilyHistoryOptions);
+            
+            // Add event listeners for delivery inputs
+            document.getElementById('deliveries-normal').addEventListener('input', function() {
+                updateTotalDeliveries();
+                updateTotalPregnancies();
+            });
+            document.getElementById('deliveries-caesarean').addEventListener('input', function() {
+                updateTotalDeliveries();
+                updateTotalPregnancies();
+            });
+            
+            // Add event listeners for other pregnancy-related inputs
+            document.getElementById('miscarriages').addEventListener('input', updateTotalPregnancies);
+            document.getElementById('unwanted-pregnancies').addEventListener('input', updateTotalPregnancies);
+            
+            // Add event listeners for KDA radio buttons
+            const kdaRadios = document.querySelectorAll('input[name="kda"]');
+            kdaRadios.forEach(radio => {
+                radio.addEventListener('change', toggleKdaDetails);
+            });
+            
+            // Initialize totals
+            updateTotalDeliveries();
+            updateTotalPregnancies();
+        };
+        
+        function generatePrintForm() {
+            // Collect all form data
+            const formData = {
+                date: document.getElementById('date').value,
+                surname: document.getElementById('surname').value,
+                name: document.getElementById('name').value,
+                amka: document.getElementById('amka').value,
+                noAmka: document.getElementById('no-amka').checked,
+                age: document.getElementById('age').value,
+                phone: document.getElementById('phone').value,
+                familyHistory: [],
+                personalHistory: [],
+                lastPeriod: document.getElementById('last-period').value,
+                menopause: document.querySelector('input[name="menopause"]:checked')?.value || '',
+                pregnancies: document.getElementById('pregnancies-total').textContent,
+                deliveriesNormal: document.getElementById('deliveries-normal').value,
+                deliveriesCaesarean: document.getElementById('deliveries-caesarean').value,
+                miscarriages: document.getElementById('miscarriages').value,
+                unwantedPregnancies: document.getElementById('unwanted-pregnancies').value,
+                kda: document.querySelector('input[name="kda"]:checked')?.value || '',
+                kdaDetails: document.getElementById('kda-details').value,
+                cryotherapy: document.querySelector('input[name="cryotherapy"]:checked')?.value || '',
+                iud: document.querySelector('input[name="iud"]:checked')?.value || '',
+                sexualHistory: document.getElementById('sexual-history').value,
+                stdHistory: document.querySelector('input[name="std"]:checked')?.value || '',
+                stdText: document.getElementById('std-text').value,
+                previousPap: document.getElementById('previous-pap').value,
+                hpv: document.querySelector('input[name="hpv"]:checked')?.value || ''
+            };
+            
+            // Collect family history data
+            // Endometrial Cancer
+            if (document.getElementById('endometrial-cancer').checked) {
+                const relationships = [];
+                if (document.getElementById('endometrial-mother').checked) relationships.push('μητέρα');
+                if (document.getElementById('endometrial-sister').checked) relationships.push('αδερφή');
+                if (document.getElementById('endometrial-other').checked) {
+                    const otherText = document.getElementById('endometrial-other-text').value;
+                    if (otherText) relationships.push(otherText);
+                }
+                if (relationships.length > 0) {
+                    formData.familyHistory.push('Ca ενδομητρίου (' + relationships.join(', ') + ')');
+                } else {
+                    formData.familyHistory.push('Ca ενδομητρίου');
+                }
+            }
+            
+            // Breast Cancer
+            if (document.getElementById('breast-cancer').checked) {
+                const relationships = [];
+                if (document.getElementById('breast-mother').checked) relationships.push('μητέρα');
+                if (document.getElementById('breast-sister').checked) relationships.push('αδερφή');
+                if (document.getElementById('breast-other').checked) {
+                    const otherText = document.getElementById('breast-other-text').value;
+                    if (otherText) relationships.push(otherText);
+                }
+                if (relationships.length > 0) {
+                    formData.familyHistory.push('Ca μαστού (' + relationships.join(', ') + ')');
+                } else {
+                    formData.familyHistory.push('Ca μαστού');
+                }
+            }
+            
+            // Ovarian Cancer
+            if (document.getElementById('ovarian-cancer').checked) {
+                const relationships = [];
+                if (document.getElementById('ovarian-mother').checked) relationships.push('μητέρα');
+                if (document.getElementById('ovarian-sister').checked) relationships.push('αδερφή');
+                if (document.getElementById('ovarian-other').checked) {
+                    const otherText = document.getElementById('ovarian-other-text').value;
+                    if (otherText) relationships.push(otherText);
+                }
+                if (relationships.length > 0) {
+                    formData.familyHistory.push('Ca ωοθηκών (' + relationships.join(', ') + ')');
+                } else {
+                    formData.familyHistory.push('Ca ωοθηκών');
+                }
+            }
+            
+            // Colorectal Cancer
+            if (document.getElementById('colorectal-cancer').checked) {
+                const relationships = [];
+                if (document.getElementById('colorectal-mother').checked) relationships.push('μητέρα');
+                if (document.getElementById('colorectal-sister').checked) relationships.push('αδερφή');
+                if (document.getElementById('colorectal-other').checked) {
+                    const otherText = document.getElementById('colorectal-other-text').value;
+                    if (otherText) relationships.push(otherText);
+                }
+                if (relationships.length > 0) {
+                    formData.familyHistory.push('Ca παχέος εντέρου (' + relationships.join(', ') + ')');
+                } else {
+                    formData.familyHistory.push('Ca παχέος εντέρου');
+                }
+            }
+            
+            // Other Family Condition
+            if (document.getElementById('other-family-condition').checked) {
+                const conditionText = document.getElementById('other-family-text').value;
+                if (conditionText) {
+                    const relationships = [];
+                    if (document.getElementById('other-family-mother').checked) relationships.push('μητέρα');
+                    if (document.getElementById('other-family-sister').checked) relationships.push('αδερφή');
+                    if (document.getElementById('other-family-other').checked) {
+                        const otherText = document.getElementById('other-family-other-text').value;
+                        if (otherText) relationships.push(otherText);
+                    }
+                    if (relationships.length > 0) {
+                        formData.familyHistory.push(conditionText + ' (' + relationships.join(', ') + ')');
+                    } else {
+                        formData.familyHistory.push(conditionText);
+                    }
+                }
+            }
+            
+            // Collect personal history checkboxes
+            const personalHistoryCheckboxes = document.querySelectorAll('input[name="personal-history"]:checked');
+            personalHistoryCheckboxes.forEach(checkbox => {
+                if (checkbox.value === 'Άλλο') {
+                    const otherText = document.getElementById('other-condition-text').value;
+                    if (otherText) {
+                        formData.personalHistory.push(`Άλλο: ${otherText}`);
+                    }
+                } else {
+                    formData.personalHistory.push(checkbox.value);
+                }
+            });
+            
+            // Calculate total deliveries
+            const normalDeliveries = parseInt(formData.deliveriesNormal) || 0;
+            const caesareanDeliveries = parseInt(formData.deliveriesCaesarean) || 0;
+            const totalDeliveries = normalDeliveries + caesareanDeliveries;
+            
+            // Format deliveries text for printing
+            let deliveriesText = '';
+            if (totalDeliveries === 0) {
+                deliveriesText = '0';
+            } else {
+                deliveriesText = totalDeliveries + ' (ΦΤ: ' + normalDeliveries + ', ΚΤ: ' + caesareanDeliveries + ')';
+            }
+            
+            // Populate print form
+            document.getElementById('print-date').textContent = formData.date || '-';
+            document.getElementById('print-surname').textContent = formData.surname || '-';
+            document.getElementById('print-name').textContent = formData.name || '-';
+            
+            // Handle AMKA display
+            if (formData.noAmka) {
+                document.getElementById('print-amka').textContent = 'Δεν διαθέτει';
+            } else {
+                document.getElementById('print-amka').textContent = formData.amka || '-';
+            }
+            
+            document.getElementById('print-age').textContent = formData.age || '-';
+            document.getElementById('print-phone').textContent = formData.phone || '-';
+            
+            // Handle family history display
+            if (formData.familyHistory.length > 0) {
+                document.getElementById('print-family-history').textContent = formData.familyHistory.join(', ');
+            } else {
+                document.getElementById('print-family-history').textContent = 'ελεύθερο';
+            }
+            
+            // Handle personal history display
+            if (formData.personalHistory.length > 0) {
+                document.getElementById('print-personal-history').textContent = formData.personalHistory.join(', ');
+            } else {
+                document.getElementById('print-personal-history').textContent = 'ελεύθερο';
+            }
+            
+            document.getElementById('print-last-period').textContent = formData.lastPeriod || '-';
+            
+            // Handle ΕΜΜΗΝΟΠΑΥΣΗ with emoji
+            if (formData.menopause === 'Όχι') {
+                document.getElementById('print-menopause').textContent = '❌';
+            } else {
+                document.getElementById('print-menopause').textContent = formData.menopause || '-';
+            }
+            
+            document.getElementById('print-pregnancies').textContent = formData.pregnancies || '-';
+            
+           // Handle ΤΟΚΕΤΟΙ with total and breakdown
+            document.getElementById('print-deliveries-total').textContent = totalDeliveries;
+            // Only show breakdown if there are deliveries
+            if (totalDeliveries > 0) {
+                document.getElementById('print-deliveries-breakdown').textContent = 
+                    'ΦΤ: ' + normalDeliveries + ', ΚΤ: ' + caesareanDeliveries;
+            } else {
+                document.getElementById('print-deliveries-breakdown').textContent = '';
+            }
+            
+            // Handle ΑΠΟΒΟΛΕΣ with emoji
+            if (formData.miscarriages === '0' || formData.miscarriages === 0) {
+                document.getElementById('print-miscarriages').textContent = '❌';
+            } else {
+                document.getElementById('print-miscarriages').textContent = formData.miscarriages || '-';
+            }
+            
+            // Handle ΑΝΕΠΙΘΥΜΗΤΕΣ ΚΥΗΣΕΙΣ with emoji
+            if (formData.unwantedPregnancies === '0' || formData.unwantedPregnancies === 0) {
+                document.getElementById('print-unwanted-pregnancies').textContent = '❌';
+            } else {
+                document.getElementById('print-unwanted-pregnancies').textContent = formData.unwantedPregnancies || '-';
+            }
+            
+            // Handle ΚΔΑ with emoji and details
+            if (formData.kda === 'x') {
+                document.getElementById('print-kda').textContent = '❌';
+            } else {
+                let kdaText = formData.kda;
+                if (formData.kdaDetails) {
+                    kdaText += ' (' + formData.kdaDetails + ')';
+                }
+                document.getElementById('print-kda').textContent = kdaText;
+            }
+            
+            // Handle ΚΡΥΟΠΗΞΙΑ with emoji
+            if (formData.cryotherapy === 'Ναι') {
+                document.getElementById('print-cryotherapy').textContent = '✅';
+            } else if (formData.cryotherapy === 'Όχι') {
+                document.getElementById('print-cryotherapy').textContent = '❌';
+            } else {
+                document.getElementById('print-cryotherapy').textContent = '';
+            }
+            
+            // Handle IUD with emoji
+            if (formData.iud === 'Ναι') {
+                document.getElementById('print-iud').textContent = '✅';
+            } else if (formData.iud === 'Όχι') {
+                document.getElementById('print-iud').textContent = '❌';
+            } else {
+                document.getElementById('print-iud').textContent = '';
+            }
+            
+            document.getElementById('print-sexual-history').textContent = formData.sexualHistory || '-';
+            
+            // Handle STD with emoji
+            if (formData.stdHistory === 'Ναι') {
+                document.getElementById('print-std-history').textContent = '✅';
+            } else if (formData.stdHistory === 'Όχι') {
+                document.getElementById('print-std-history').textContent = '❌';
+            } else {
+                document.getElementById('print-std-history').textContent = '';
+            }
+            
+            // Handle STD details in printed form
+            if (formData.stdHistory === 'Ναι' && formData.stdText) {
+                document.getElementById('print-std-details').textContent = formData.stdText;
+                document.getElementById('print-std-details-row').style.display = '';
+            } else {
+                document.getElementById('print-std-details-row').style.display = 'none';
+            }
+            
+            document.getElementById('print-previous-pap').textContent = formData.previousPap || '-';
+            
+            // Handle HPV with emoji
+            if (formData.hpv === 'Ναι') {
+                document.getElementById('print-hpv').textContent = '✅';
+            } else if (formData.hpv === 'Όχι') {
+                document.getElementById('print-hpv').textContent = '❌';
+            } else if (formData.hpv === 'Άγνωστο') {
+                document.getElementById('print-hpv').textContent = '?';
+            } else {
+                document.getElementById('print-hpv').textContent = '';
+            }
+            
+            // Print the form
+            window.print();
+        }
+    </script>
+</body>
+</html>
